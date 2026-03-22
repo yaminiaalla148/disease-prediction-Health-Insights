@@ -1,8 +1,8 @@
-# 🩺 Disease Prediction System
+#  Disease Prediction System
 
 A comprehensive AI-powered disease prediction web application that analyzes symptoms and provides disease predictions with confidence scores using machine learning.
 
-## 📋 Table of Contents
+##  Table of Contents
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Installation](#installation)
@@ -14,32 +14,32 @@ A comprehensive AI-powered disease prediction web application that analyzes symp
 - [Contributing](#contributing)
 - [License](#license)
 
-## ✨ Features
+##  Features
 
-### 🔬 AI-Powered Analysis
+###  AI-Powered Analysis
 - **25 Symptom Analysis**: Comprehensive symptom checklist covering major health indicators
 - **Natural Language Processing**: Extract symptoms from free-text descriptions
 - **Machine Learning**: RandomForest classifier trained on 2000+ synthetic medical cases
 - **Top 3 Predictions**: Get the most likely diseases with probability scores
 
-### 🎨 Modern UI/UX
+###  Modern UI/UX
 - **Glassmorphism Design**: Beautiful frosted glass effects and modern aesthetics
 - **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
 - **Interactive Charts**: Chart.js visualizations for prediction results
 - **Loading Animations**: Smooth transitions and progress indicators
 
-### 📊 Data Management
+###  Data Management
 - **Prediction History**: Save and review past predictions
 - **CSV Export**: Export prediction history to CSV files
 - **SQLite Database**: Lightweight, file-based database for data persistence
 
-### 🏥 Medical Information
+###  Medical Information
 - **12 Disease Database**: Comprehensive information for major diseases
 - **Severity Levels**: Color-coded severity indicators
 - **Treatment Guidelines**: Precautions, diet recommendations, and care instructions
 - **Medical Disclaimer**: Responsible healthcare information presentation
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 ### Backend
 - **Flask**: Lightweight Python web framework
@@ -59,7 +59,7 @@ A comprehensive AI-powered disease prediction web application that analyzes symp
 - **NumPy**: Numerical computing
 - **Natural Language Processing**: Custom symptom extraction
 
-## 🚀 Installation
+##  Installation
 
 ### Prerequisites
 - Python 3.8 or higher
@@ -91,33 +91,33 @@ A comprehensive AI-powered disease prediction web application that analyzes symp
      - Train/load the ML model
      - Start the web server
 
-## 📖 Usage
+##  Usage
 
-### 🏠 Home Page
+###  Home Page
 - Welcome page with feature overview
 - Quick access to prediction tools
 
-### 🔍 Symptom Prediction
+###  Symptom Prediction
 1. **Navigate to Predict**: Click "Start Prediction" or go to `/predict`
 2. **Enter Symptoms**:
    - **Text Input**: Describe symptoms in natural language (e.g., "I have fever, headache, and cough")
    - **Checkbox Selection**: Select specific symptoms from the 25-symptom list
 3. **Get Results**: Click "Predict Disease" to see analysis
 
-### 📈 Results Page
+###  Results Page
 - **Top 3 Diseases**: Most likely diseases with probability percentages
 - **Confidence Score**: Overall prediction confidence
 - **Visual Charts**: Bar chart showing prediction probabilities
 - **Selected Symptoms**: Summary of input symptoms
 - **Save Option**: Store prediction in history
 
-### 📚 Prediction History
+###  Prediction History
 - **View History**: Access past predictions at `/history`
 - **Detailed Records**: Date, symptoms, predictions, confidence scores
 - **Export Data**: Download history as CSV file
 - **Clear History**: Remove all stored predictions
 
-## 🔗 API Endpoints
+##  API Endpoints
 
 ### Core Endpoints
 - `GET /` - Home page
@@ -152,7 +152,7 @@ A comprehensive AI-powered disease prediction web application that analyzes symp
 }
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 disease-prediction/
@@ -176,7 +176,7 @@ disease-prediction/
     └── history.html      # History page
 ```
 
-## 🧠 Machine Learning Model
+##  Machine Learning Model
 
 ### Model Details
 - **Algorithm**: RandomForestClassifier (n_estimators=100)
@@ -209,7 +209,7 @@ disease-prediction/
 - **Cardiovascular**: chest_pain
 - **Other**: sneezing, swollen_lymph
 
-## 💾 Database
+##  Database
 
 ### Schema
 ```sql
@@ -228,11 +228,11 @@ CREATE TABLE predictions (
 - **Export Capability**: CSV export functionality
 - **Data Management**: Clear history option available
 
-## ⚠️ Medical Disclaimer
+##  Medical Disclaimer
 
 **IMPORTANT**: This application is for educational and informational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of qualified healthcare providers with any questions you may have regarding medical conditions. Never disregard professional medical advice or delay in seeking it because of information you have read in this application.
 
-## 🤝 Contributing
+##  Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
@@ -251,19 +251,16 @@ python app.py
 # Access at http://localhost:5000
 ```
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - Built with Flask web framework
 - Machine learning powered by scikit-learn
 - UI design inspired by modern glassmorphism trends
 - Medical information sourced from general health guidelines
 
----
-
-**Built with ❤️ for educational purposes**
 
 *Remember: This is not medical software. Consult healthcare professionals for actual medical advice.*
