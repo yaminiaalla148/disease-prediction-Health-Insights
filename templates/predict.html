@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Disease{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="predict-container">
+    <h2>Enter Your Symptoms</h2>
+    <p>Describe your symptoms in natural language or select from the list below:</p>
+
+    <form id="symptom-form" method="POST" action="{{ url_for('api_predict') }}">
+        <div class="form-group">
+            <label for="symptom-text">Describe your symptoms:</label>
+            <textarea id="symptom-text" name="symptoms" rows="4" placeholder="e.g., I have fever, headache, and cough..."></textarea>
+        </div>
+
+        <div class="symptom-grid">
+            {% for symptom in symptoms %}
+            <label class="symptom-checkbox">
+                <input type="checkbox" name="selected_symptoms" value="{{ symptom }}">
+                {{ symptom.replace('_', ' ').title() }}
+            </label>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="predict-btn">
+            <span class="btn-text">Predict Disease</span>
+            <div class="spinner" id="loading-spinner"></div>
+        </button>
+    </form>
+
+    <div id="results-container" style="display: none;">
+        <h3>Prediction Results</h3>
+        <div id="results-content"></div>
+    </div>
+</div>
+
+<script>
+const symptoms = {{ symptoms|tojson }};
+</script>
+{% endblock %}

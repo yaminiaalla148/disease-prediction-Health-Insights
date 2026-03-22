@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Results{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <h2>Prediction Results</h2>
+
+    <div class="results-grid">
+        <div class="chart-container">
+            <canvas id="probabilityChart"></canvas>
+        </div>
+
+        <div class="results-details">
+            <div class="confidence-score">
+                <h3>Overall Confidence</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ (confidence * 100)|round }}%"></div>
+                </div>
+                <span class="confidence-text">{{ (confidence * 100)|round }}%</span>
+            </div>
+
+            <div class="top-diseases">
+                <h3>Top 3 Predictions</h3>
+                {% for disease in top3 %}
+                <div class="disease-item">
+                    <div class="disease-name">{{ disease.name }}</div>
+                    <div class="disease-prob">{{ (disease.probability * 100)|round }}%</div>
+                    <div class="mini-progress">
+                        <div class="mini-fill" style="width: {{ (disease.probability * 100)|round }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="selected-symptoms">
+                <h3>Selected Symptoms</h3>
+                <div class="symptom-tags">
+                    {% for symptom in selected_symptoms %}
+                    <span class="symptom-tag">{{ symptom.replace('_', ' ').title() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="{{ url_for('predict') }}" class="btn btn-secondary">Predict Again</a>
+        <button id="save-history" class="btn btn-primary">Save to History</button>
+    </div>
+</div>
+
+<script>
+const top3 = {{ top3|tojson }};
+const confidence = {{ confidence }};
+
+// Chart.js bar chart
+const ctx = document.getElementById('probabilityChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: top3.map(d => d.name),
+        datasets: [{
+            label: 'Probability',
+            data: top3.map(d => (d.probability * 100).toFixed(1)),
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.6)',
+                'rgba(54, 162, 235, 0.6)',
+                'rgba(255, 205, 86, 0.6)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 205, 86, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Probability (%)'
+                }
+            }
+        },
+        plugins: {
+            title: {
+                display: true,
+                text: 'Disease Prediction Probabilities'
+            }
+        }
+    }
+});
+
+// Save to history
+document.getElementById('save-history').addEventListener('click', async () => {
+    const data = {
+        symptoms: '{{ selected_symptoms|join(",") }}',
+        top_diseases: '{{ top3|map(attribute="name")|join(",") }}',
+        confidence: confidence
+    };
+
+    try {
+        const response = await fetch('/api/history', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) {
+            alert('Saved to history!');
+        } else {
+            alert('Failed to save.');
+        }
+    } catch (error) {
+        alert('Error saving to history.');
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction History{% endblock %}
+
+{% block content %}
+<div class="history-container">
+    <h2>Prediction History</h2>
+
+    <div class="history-controls">
+        <button id="export-csv" class="btn btn-primary">Export to CSV</button>
+        <button id="clear-history" class="btn btn-danger">Clear History</button>
+    </div>
+
+    <div class="history-table-container">
+        <table id="history-table" class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Symptoms</th>
+                    <th>Top Diseases</th>
+                    <th>Confidence</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="history-body">
+                <!-- Data will be loaded via JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+async function loadHistory() {
+    try {
+        const response = await fetch('/api/history');
+        const data = await response.json();
+        const tbody = document.getElementById('history-body');
+        tbody.innerHTML = '';
+
+        data.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${new Date(item.timestamp).toLocaleString()}</td>
+                <td>${item.symptoms}</td>
+                <td>${item.top_diseases}</td>
+                <td>${(item.confidence * 100).toFixed(1)}%</td>
+                <td><button class="btn btn-small" onclick="viewDetails(${item.id})">View</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+    } catch (error) {
+        console.error('Error loading history:', error);
+    }
+}
+
+function viewDetails(id) {
+    // Could implement modal or redirect to results page
+    alert('View details for prediction ID: ' + id);
+}
+
+document.getElementById('export-csv').addEventListener('click', () => {
+    // Simple CSV export
+    const table = document.getElementById('history-table');
+    let csv = [];
+    for (let row of table.rows) {
+        let rowData = [];
+        for (let cell of row.cells) {
+            rowData.push('"' + cell.textContent.replace(/"/g, '""') + '"');
+        }
+        csv.push(rowData.join(','));
+    }
+    const csvContent = csv.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'prediction_history.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
+});
+
+document.getElementById('clear-history').addEventListener('click', async () => {
+    if (confirm('Are you sure you want to clear all history?')) {
+        try {
+            const response = await fetch('/api/history', { method: 'DELETE' });
+            if (response.ok) {
+                loadHistory();
+                alert('History cleared!');
+            }
+        } catch (error) {
+            alert('Error clearing history.');
+        }
+    }
+});
+
+// Load history on page load
+loadHistory();
+</script>
+{% endblock %}
